@@ -1,50 +1,36 @@
+import 'package:dayflow/features/calendar/presentation/upcoming_page.dart';
+import 'package:dayflow/features/onboarding/presentation/onboarding_page.dart';
+import 'package:dayflow/features/settings/presentation/settings_page.dart';
+import 'package:dayflow/features/tasks/presentation/task_detail_page.dart';
+import 'package:dayflow/features/tasks/presentation/today_page.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
 
 GoRouter createRouter() {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: '/today',
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const HomePage()),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingPage(),
+      ),
+      GoRoute(
+        path: '/today', 
+        builder: (context, state) => const TodayPage()
+      ),
+      GoRoute(
+        path: '/upcoming',
+        builder: (context, state) => const UpcomingPage(),
+      ),
+      GoRoute(
+        path: '/task/:id',
+        // TODO(phase-3): pass state.pathParameters['id'] to TaskDetailPage.
+        // and load the task from the database. The id is currently ignored.
+        builder: (context, state) => const TaskDetailPage(),
+      ),
       GoRoute(
         path: '/settings',
         builder: (context, state) => const SettingsPage(),
       ),
     ],
   );
-} 
-
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('الرئيسية')),
-      body: Center(
-        child: FilledButton(
-          onPressed: () => context.go('/settings'),
-          child: const Text('اذهب للإعدادات'),
-        ),
-      ),
-    );
-  }
-}
-
-class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('الإعدادات')),
-      body: Center(
-        child: FilledButton(
-          onPressed: () => context.go('/'),
-          child: const Text('رجوع'),
-        ),
-      ),
-    );
-  }
 }
