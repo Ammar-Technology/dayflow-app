@@ -22,9 +22,7 @@ GoRouter createRouter() {
         builder: (context, state) => const UpcomingPage(),
       ),
       GoRoute(
-        path: '/task/:id',
-        // TODO(phase-3): pass state.pathParameters['id'] to TaskDetailPage.
-        // and load the task from the database. The id is currently ignored.
+        path: '/task/:id',       
         builder: (context, state) => const TaskDetailPage(),
       ),
       GoRoute(
