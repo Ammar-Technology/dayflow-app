@@ -13,5 +13,3 @@ class _AppState extends State<TaskDetailPage> {
     return Scaffold();
   }
 }
-
-
