@@ -1,4 +1,4 @@
-class CalendarDay {
+final class CalendarDay {
   final int epochDay;
   int get weekday => (epochDay + 3) % 7 + 1;
 
