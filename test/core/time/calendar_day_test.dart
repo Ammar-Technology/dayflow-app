@@ -84,22 +84,36 @@ void main() {
   });
 
   group('CalendarDay daylight saving resilience', () {
-    test(
-      'full-year walk keeps sequential epochDays and stable DateTime round-trips',
-      () {
-        final start = CalendarDay.fromDateTime(DateTime(2024, 1, 1));
-        final daysInYear =
-            DateTime(2025, 1, 1).difference(DateTime(2024, 1, 1)).inDays;
+    test('full-year walk keeps sequential epochDays and stable DateTime round-trips', () {
+      final start = CalendarDay.fromDateTime(DateTime(2024, 1, 1));
+      final daysInYear = DateTime(
+        2025,
+        1,
+        1,
+      ).difference(DateTime(2024, 1, 1)).inDays;
 
-        for (var i = 0; i < daysInYear; i++) {
-          final day = start.addDays(i);
+      for (var i = 0; i < daysInYear; i++) {
+        final day = start.addDays(i);
 
-          expect(day.epochDay, start.epochDay + i);
-          expect(CalendarDay.fromDateTime(day.toDateTime()), day);
-        }
-      },
-    );
+        expect(day.epochDay, start.epochDay + i);
+        expect(CalendarDay.fromDateTime(day.toDateTime()), day);
+      }
+    });
   });
 
+  group('CalendarDay weekday', () {
+    test('matches DateTime.weekday for every day of a full year', () {
+      final start = CalendarDay.fromDateTime(DateTime(2024, 1, 1));
+      final daysInYear = DateTime(
+        2025,
+        1,
+        1,
+      ).difference(DateTime(2024, 1, 1)).inDays;
 
+      for (var i = 0; i < daysInYear; i++) {
+        final day = start.addDays(i);
+        expect(day.weekday, day.toDateTime().weekday);
+      }
+    });
+  });
 }
