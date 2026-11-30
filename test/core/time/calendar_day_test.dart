@@ -14,7 +14,7 @@ void main() {
       final dayMinusOne = CalendarDay.fromDateTime(DateTime(1969, 12, 31));
       final dayZero = CalendarDay.fromDateTime(DateTime(1970, 1, 1));
       final dayOne = CalendarDay.fromDateTime(DateTime(1970, 1, 2));
-      
+
       expect(dayMinusOne.epochDay, -1);
       expect(dayZero.epochDay, 0);
       expect(dayOne.epochDay, 1);
@@ -41,7 +41,7 @@ void main() {
       final day = CalendarDay.fromDateTime(DateTime.utc(2028, 2, 29));
       final dateTime = day.toDateTime();
       final dayAfterConversion = CalendarDay.fromDateTime(dateTime);
-      
+
       expect(dayAfterConversion, day);
       expect(dateTime.month, 2);
       expect(dateTime.day, 29);
@@ -56,7 +56,7 @@ void main() {
     test('differenceInDays returns signed count within the same month', () {
       final dayOne = CalendarDay.fromDateTime(DateTime(2026, 11, 1));
       final dayTwo = CalendarDay.fromDateTime(DateTime(2026, 11, 25));
-      
+
       expect(dayOne.differenceInDays(dayTwo), -24);
       expect(dayTwo.differenceInDays(dayOne), 24);
     });
@@ -77,9 +77,29 @@ void main() {
     test('addDays returns a new day without mutating the original', () {
       final dayOne = CalendarDay(5);
       final dayTwo = dayOne.addDays(2);
-      
+
       expect(dayOne, CalendarDay(5));
       expect(dayTwo, CalendarDay(7));
     });
   });
+
+  group('CalendarDay daylight saving resilience', () {
+    test(
+      'full-year walk keeps sequential epochDays and stable DateTime round-trips',
+      () {
+        final start = CalendarDay.fromDateTime(DateTime(2024, 1, 1));
+        final daysInYear =
+            DateTime(2025, 1, 1).difference(DateTime(2024, 1, 1)).inDays;
+
+        for (var i = 0; i < daysInYear; i++) {
+          final day = start.addDays(i);
+
+          expect(day.epochDay, start.epochDay + i);
+          expect(CalendarDay.fromDateTime(day.toDateTime()), day);
+        }
+      },
+    );
+  });
+
+
 }
