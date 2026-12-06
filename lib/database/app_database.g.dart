@@ -1145,6 +1145,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_tasks_cat',
     'CREATE INDEX idx_tasks_cat ON tasks (category_id)',
   );
+  late final TasksDao tasksDao = TasksDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
