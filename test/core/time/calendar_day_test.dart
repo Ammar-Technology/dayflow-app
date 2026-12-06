@@ -49,10 +49,6 @@ void main() {
   });
 
   group('CalendarDay arithmetic', () {
-    setUp(() {});
-
-    tearDown(() {});
-
     test('differenceInDays returns signed count within the same month', () {
       final dayOne = CalendarDay.fromDateTime(DateTime(2026, 11, 1));
       final dayTwo = CalendarDay.fromDateTime(DateTime(2026, 11, 25));

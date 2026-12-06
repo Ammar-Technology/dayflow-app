@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart';
 
-/// Minimal categories schema so tasks.category_id can reference it.
 @DataClassName('CategoryRow')
 class Categories extends Table {
   TextColumn get id => text()();
