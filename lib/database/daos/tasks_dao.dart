@@ -1,7 +1,8 @@
 import 'package:clock/clock.dart';
 import 'package:dayflow/core/time/calendar_day.dart';
 import 'package:dayflow/database/app_database.dart';
-import 'package:dayflow/database/daos/child_stats.dart';
+import 'package:dayflow/database/models/child_stats.dart';
+import 'package:dayflow/database/models/search_projection.dart';
 import 'package:dayflow/database/tables/tasks_table.dart';
 import 'package:drift/drift.dart';
 
@@ -28,22 +29,14 @@ class TasksDao extends DatabaseAccessor<AppDatabase> with _$TasksDaoMixin {
                 taskTable.parentId.isNull() &
                 taskTable.dueDay.equals(day.epochDay),
           )
-          ..orderBy([
-            (taskTable) => OrderingTerm.asc(taskTable.isDone),
-            (taskTable) => OrderingTerm.asc(taskTable.dueMinute),
-            (taskTable) => OrderingTerm.asc(taskTable.sortOrder),
-          ]))
+          ..orderBy(_listOrdering))
         .watch();
   }
 
   Stream<List<TaskRow>> watchChildren(String parentId) {
     return (select(tasks)
           ..where((taskTable) => taskTable.parentId.equals(parentId))
-          ..orderBy([
-            (taskTable) => OrderingTerm.asc(taskTable.isDone),
-            (taskTable) => OrderingTerm.asc(taskTable.dueMinute),
-            (taskTable) => OrderingTerm.asc(taskTable.sortOrder),
-          ]))
+          ..orderBy(_listOrdering))
         .watch();
   }
 
@@ -122,6 +115,7 @@ class TasksDao extends DatabaseAccessor<AppDatabase> with _$TasksDaoMixin {
     final tasksQuery =
         await (select(tasks)..where(
               (taskTable) =>
+                  taskTable.parentId.isNull() &
                   taskTable.dueDay.isBiggerOrEqualValue(from.epochDay) &
                   taskTable.dueDay.isSmallerOrEqualValue(to.epochDay),
             ))
@@ -136,8 +130,10 @@ class TasksDao extends DatabaseAccessor<AppDatabase> with _$TasksDaoMixin {
   Future<void> rolloverOverdue(CalendarDay today) {
     return (update(tasks)..where(
           (taskTable) =>
-              taskTable.dueDay.isSmallerThanValue(today.epochDay) &
-              taskTable.isDone.equals(false),
+              taskTable.parentId.isNull() &
+              taskTable.isDone.equals(false) &
+              taskTable.dueDay.isNotNull() &
+              taskTable.dueDay.isSmallerThanValue(today.epochDay),
         ))
         .write(
           TasksCompanion.custom(
@@ -147,4 +143,37 @@ class TasksDao extends DatabaseAccessor<AppDatabase> with _$TasksDaoMixin {
           ),
         );
   }
+
+  Stream<List<SearchProjection>> searchProjection() {
+    final query = selectOnly(tasks)
+      ..addColumns([
+        tasks.id,
+        tasks.parentId,
+        tasks.searchKey,
+        tasks.isDone,
+        tasks.dueDay,
+        tasks.categoryId,
+      ]);
+
+    return query.watch().map((rows) {
+      return [
+        for (final row in rows)
+          SearchProjection(
+            id: row.read(tasks.id)!,
+            parentId: row.read(tasks.parentId),
+            searchKey: row.read(tasks.searchKey)!,
+            isDone: row.read(tasks.isDone)!,
+            dueDay: row.read(tasks.dueDay),
+            categoryId: row.read(tasks.categoryId),
+          ),
+      ];
+    });
+  }
+
+  static final _listOrdering = <OrderClauseGenerator<$TasksTable>>[
+    (taskTable) => OrderingTerm.asc(taskTable.isDone),
+    (taskTable) =>
+        OrderingTerm.asc(taskTable.dueMinute, nulls: NullsOrder.last),
+    (taskTable) => OrderingTerm.asc(taskTable.sortOrder),
+  ];
 }
