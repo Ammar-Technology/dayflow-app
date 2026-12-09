@@ -7,7 +7,7 @@ description: "An architectural, high-craft task management design system built f
 
 **Dayflow** is a personal task management and daily planning application designed for focused, calm productivity. Inspired by the precision of Linear, the tactile clarity of Things 3, and the structured flow of Sunsama, Dayflow prioritizes typographic hierarchy, intentional whitespace, and subtle tonal layering over decorative chrome.
 
-- **Audience:** Knowledge workers, designers, engineers, and students managing daily execution, multi-level nested subtasks, and weekly schedules across mobile, tablet, desktop, and web.
+- **Audience:** Knowledge workers, designers, engineers, and students managing daily execution, multi-level nested subtasks, and weekly schedules across mobile, tablet, and desktop.
 - **Design Style:** Architectural Minimalism — crisp 1px hairline borders, tonal surface stepping, restrained Deep Crimson (`#BE123C`) primary actions, and semantic category color coding.
 - **Strict Restraint:** Zero decorative gradients, zero glassmorphism or backdrop blur, zero heavy drop shadows, and zero oversized rounded cards. Hierarchy is communicated through typography, spacing, and subtle surface contrast.
 - **Bilingual Native:** Engineered from the ground up for both English (`LTR`, `Inter`) and Arabic (`RTL`, `Cairo`) with mirrored navigation, directional icons, and localized date/number formatting.
