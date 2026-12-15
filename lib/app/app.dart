@@ -11,7 +11,7 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   final _router = createRouter();
-  
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(

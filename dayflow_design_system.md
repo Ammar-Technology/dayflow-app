@@ -1,20 +1,20 @@
 ---
-name: "Nizam — Productivity Design System"
+name: "Dayflow — Productivity Design System"
 description: "An architectural, high-craft task management design system built for bilingual (English LTR & Arabic RTL) productivity across mobile, tablet, and desktop in Light and Dark modes."
 ---
 
 ## Overview
 
-**Nizam (نظام)** is a personal task management and daily planning application designed for focused, calm productivity. Inspired by the precision of Linear, the tactile clarity of Things 3, and the structured flow of Sunsama, Nizam prioritizes typographic hierarchy, intentional whitespace, and subtle tonal layering over decorative chrome.
+**Dayflow** is a personal task management and daily planning application designed for focused, calm productivity. Inspired by the precision of Linear, the tactile clarity of Things 3, and the structured flow of Sunsama, Dayflow prioritizes typographic hierarchy, intentional whitespace, and subtle tonal layering over decorative chrome.
 
-- **Audience:** Knowledge workers, designers, engineers, and students managing daily execution, multi-level nested subtasks, and weekly schedules across mobile, tablet, desktop, and web.
+- **Audience:** Knowledge workers, designers, engineers, and students managing daily execution, multi-level nested subtasks, and weekly schedules across mobile, tablet, and desktop.
 - **Design Style:** Architectural Minimalism — crisp 1px hairline borders, tonal surface stepping, restrained Deep Crimson (`#BE123C`) primary actions, and semantic category color coding.
 - **Strict Restraint:** Zero decorative gradients, zero glassmorphism or backdrop blur, zero heavy drop shadows, and zero oversized rounded cards. Hierarchy is communicated through typography, spacing, and subtle surface contrast.
 - **Bilingual Native:** Engineered from the ground up for both English (`LTR`, `Inter`) and Arabic (`RTL`, `Cairo`) with mirrored navigation, directional icons, and localized date/number formatting.
 
 ## Colors
 
-Nizam's color architecture separates neutral structural surfaces from purposeful semantic accents. Light Mode uses a cool mist canvas (`#F4F6F8`) with crisp white elevated cards (`#FFFFFF`) and deep slate ink (`#0F172A`). Dark Mode is a dedicated, low-glare midnight ink experience (`#0E1116` canvas, `#161B22` and `#1C2128` elevated surfaces, `#F0F6FC` primary text) — never pure black and never an inverted light theme.
+Dayflow's color architecture separates neutral structural surfaces from purposeful semantic accents. Light Mode uses a cool mist canvas (`#F4F6F8`) with crisp white elevated cards (`#FFFFFF`) and deep slate ink (`#0F172A`). Dark Mode is a dedicated, low-glare midnight ink experience (`#0E1116` canvas, `#161B22` and `#1C2128` elevated surfaces, `#F0F6FC` primary text) — never pure black and never an inverted light theme.
 
 - **Primary (`#95002A` light / `#FFB2B7` dark, container `#BE123C`):** Reserved strictly for primary calls to action, active navigation indicators, and key focus states.
 - **Secondary (`#006399` light / `#94CCFF` dark):** Used for informational highlights, keyboard shortcut badges, and secondary interactive accents.
@@ -114,7 +114,7 @@ colors:
 
 ## Typography
 
-Nizam pairs **Inter** for English (`LTR`) with **Cairo** for Arabic (`RTL`), supported by **JetBrains Mono** for keyboard shortcut hints and technical timestamps. All numeric metrics, task counts, dates, and times use `tabular-nums` (`font-variant-numeric: tabular-nums`) to keep columns and counters aligned.
+Dayflow pairs **Inter** for English (`LTR`) with **Cairo** for Arabic (`RTL`), supported by **JetBrains Mono** for keyboard shortcut hints and technical timestamps. All numeric metrics, task counts, dates, and times use `tabular-nums` (`font-variant-numeric: tabular-nums`) to keep columns and counters aligned.
 
 - **Display & Page Titles:** Tight tracking (`-0.025em`) for authority and editorial poise. Every level above `32px` defines a `-mobile` counterpart.
 - **Task Titles & Body:** Generous line-height (`1.4`–`1.5`) for effortless scanning of multi-line task descriptions and nested subtasks.
@@ -204,7 +204,7 @@ typography:
 
 ## Layout & Spacing
 
-Nizam uses a strict **4px base grid** with primary layout steps on an **8px rhythm**.
+Dayflow uses a strict **4px base grid** with primary layout steps on an **8px rhythm**.
 
 - **Compact (`< 600px`):** Single-column layout, 16px horizontal page margins, bottom navigation bar (`64px` height), bottom sheets for Quick Add and Filters, full-page Task Details.
 - **Medium (`600px – 839px`):** Narrow `NavigationRail` (`72px`), centered main content (`max-width: 720px`), dialog-based secondary interactions.
@@ -225,7 +225,7 @@ spacing:
 
 ## Elevation & Depth
 
-Nizam uses **tonal surface stepping paired with 1px hairline borders** (`outline-variant`).
+Dayflow uses **tonal surface stepping paired with 1px hairline borders** (`outline-variant`).
 
 - **No heavy drop shadows:** Cards and panels sit cleanly on the canvas with `1px solid` borders and subtle tonal contrast (`surface` → `surface-container-lowest` in Light Mode; `surface` → `surface-container-low` → `surface-container` in Dark Mode).
 - **Floating overlays:** Only the Quick Add Floating Action Button, floating dialogs, and context menus use a restrained, low-opacity ambient shadow (`0 4px 16px rgba(15, 23, 42, 0.08)` in Light Mode; `0 8px 24px rgba(0, 0, 0, 0.45)` in Dark Mode) paired with a crisp `1px` border.
@@ -233,7 +233,7 @@ Nizam uses **tonal surface stepping paired with 1px hairline borders** (`outline
 
 ## Shapes
 
-Nizam's shape language is **Tactile Precision**: structured, crisp corners that feel engineered rather than bubbly.
+Dayflow's shape language is **Tactile Precision**: structured, crisp corners that feel engineered rather than bubbly.
 
 - **Cards & Task Rows:** `10px` (`md`) or `8px` (`DEFAULT`) — never oversized `20px+` cards.
 - **Buttons, Inputs & Dropdowns:** `8px` (`DEFAULT`) for standard controls, `6px` (`sm`) for compact chips, badges, and keyboard shortcut pills.
@@ -253,7 +253,7 @@ rounded:
 
 ## Motion & Micro-interaction
 
-Motion in Nizam is **restrained, purposeful, and informative**. Every transition communicates a state change without delaying the user.
+Motion in Dayflow is **restrained, purposeful, and informative**. Every transition communicates a state change without delaying the user.
 
 - **Interactive Feedback (`150ms`):** Checkbox completion, hover highlights, filter chip toggles, and button presses respond immediately.
 - **Surface Transitions (`250ms`):** Bottom sheets, side panels, collapsible postponed/subtask sections, and dialogs enter with a crisp deceleration curve.
@@ -278,7 +278,7 @@ motion:
 
 ## Voice & Content Strategy
 
-Nizam speaks with **calm, concise clarity**.
+Dayflow speaks with **calm, concise clarity**.
 
 - **Tone:** Direct, supportive, and uncluttered. Never uses exclamation-heavy cheerleading or corporate buzzwords ("Elevate", "Seamlessly", "Supercharge").
 - **Capitalisation:** Sentence case for task titles, descriptions, helper copy, and settings explanations; Title Case only for primary page headings (`Today`, `Upcoming`) and category names (`Work`, `Home`, `Study`, `Health`, `General`).

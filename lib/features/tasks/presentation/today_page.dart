@@ -13,6 +13,3 @@ class _AppState extends State<TodayPage> {
     return Scaffold();
   }
 }
-
-
-

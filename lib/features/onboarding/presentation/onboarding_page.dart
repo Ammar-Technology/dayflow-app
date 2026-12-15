@@ -13,7 +13,3 @@ class _AppState extends State<OnboardingPage> {
     return Scaffold();
   }
 }
-
-
-
-

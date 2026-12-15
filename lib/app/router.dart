@@ -13,16 +13,13 @@ GoRouter createRouter() {
         path: '/onboarding',
         builder: (context, state) => const OnboardingPage(),
       ),
-      GoRoute(
-        path: '/today', 
-        builder: (context, state) => const TodayPage()
-      ),
+      GoRoute(path: '/today', builder: (context, state) => const TodayPage()),
       GoRoute(
         path: '/upcoming',
         builder: (context, state) => const UpcomingPage(),
       ),
       GoRoute(
-        path: '/task/:id',       
+        path: '/task/:id',
         builder: (context, state) => const TaskDetailPage(),
       ),
       GoRoute(

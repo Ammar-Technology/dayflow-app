@@ -4,4 +4,3 @@ import 'package:dayflow/app/app.dart';
 void main() {
   runApp(const App());
 }
-
