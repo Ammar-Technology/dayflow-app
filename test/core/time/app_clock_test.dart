@@ -13,5 +13,14 @@ void main() {
         );
       });
     });
+
+    test('today keeps the same calendar day at 23:59', () {
+      withClock(Clock.fixed(DateTime(2024, 11, 11, 23, 59)), () {
+        expect(
+          AppClock.today(),
+          CalendarDay.fromDateTime(DateTime(2024, 11, 11)),
+        );
+      });
+    });
   });
 }

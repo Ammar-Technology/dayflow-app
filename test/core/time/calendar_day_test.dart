@@ -77,6 +77,34 @@ void main() {
       expect(dayOne, CalendarDay(5));
       expect(dayTwo, CalendarDay(7));
     });
+    test('differenceInDays is zero for the same day', () {
+      final day = CalendarDay(12);
+
+      expect(day.differenceInDays(day), 0);
+    });
+    test('addDays moves backward when the count is negative', () {
+      expect(CalendarDay(10).addDays(-3), CalendarDay(7));
+    });
+  });
+
+  group('CalendarDay comparison', () {
+    test('isBefore is true for an earlier day', () {
+      expect(CalendarDay(4).isBefore(CalendarDay(5)), isTrue);
+    });
+    test('isAfter is true for a later day', () {
+      expect(CalendarDay(6).isAfter(CalendarDay(5)), isTrue);
+    });
+    test('the same day is neither before nor after itself', () {
+      final day = CalendarDay(8);
+
+      expect(day.isBefore(day), isFalse);
+      expect(day.isAfter(day), isFalse);
+    });
+    test('equal days share a hashCode and different days are not equal', () {
+      expect(CalendarDay(3), CalendarDay(3));
+      expect(CalendarDay(3).hashCode, CalendarDay(3).hashCode);
+      expect(CalendarDay(3) == CalendarDay(4), isFalse);
+    });
   });
 
   group('CalendarDay daylight saving resilience', () {
