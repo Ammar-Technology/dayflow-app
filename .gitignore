@@ -47,5 +47,5 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Local agent rules (not shared)
-.cursor/rules/
+# Local Cursor IDE files (not shared)
+.cursor/
