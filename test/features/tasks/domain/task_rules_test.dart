@@ -24,6 +24,11 @@ void main() {
       expect(TaskRules.isTitleValid(''), isFalse);
       expect(TaskRules.isTitleValid('   '), isFalse);
     });
+
+    test('rejects a title made only of tabs or newlines', () {
+      expect(TaskRules.isTitleValid('\t\t'), isFalse);
+      expect(TaskRules.isTitleValid('\n'), isFalse);
+    });
   });
 
   group('TaskRules.wouldCreateCycle', () {
@@ -103,6 +108,17 @@ void main() {
         isFalse,
       );
     });
+
+    test('returns false when the new parent is missing from the map', () {
+      expect(
+        TaskRules.wouldCreateCycle(
+          taskId: 'b',
+          newParentId: 'missing',
+          parentById: parentById,
+        ),
+        isFalse,
+      );
+    });
   });
 
   group('TaskRules.idsToComplete', () {
@@ -133,6 +149,13 @@ void main() {
       expect(ids, isNot(contains('d')));
       expect(ids, isNot(contains('a')));
     });
+
+    test('returns only the given id when that id is missing from the map', () {
+      expect(
+        TaskRules.idsToComplete(taskId: 'missing', parentById: parentById),
+        ['missing'],
+      );
+    });
   });
 
   group('TaskRules.idsToReopen', () {
@@ -160,6 +183,12 @@ void main() {
 
       expect(ids, ['c', 'b', 'a']);
       expect(ids, isNot(contains('d')));
+    });
+
+    test('returns only the given id when that id is missing from the map', () {
+      expect(TaskRules.idsToReopen(taskId: 'missing', parentById: parentById), [
+        'missing',
+      ]);
     });
   });
 }
