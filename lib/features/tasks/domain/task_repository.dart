@@ -25,9 +25,11 @@ abstract class TaskRepository {
 
   Future<void> restore(List<Task> tasks);
 
+  static const Object noParentChange = Object();
+
   Future<bool> move(
     String id, {
-    String? newParentId,
+    Object? newParentId = noParentChange,
     CalendarDay? dueDay,
     double? sortOrder,
   });
