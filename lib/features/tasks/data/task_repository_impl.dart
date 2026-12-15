@@ -170,7 +170,7 @@ final class TaskRepositoryImpl implements TaskRepository {
   @override
   Future<bool> move(
     String id, {
-    String? newParentId,
+    Object? newParentId = TaskRepository.noParentChange,
     CalendarDay? dueDay,
     double? sortOrder,
   }) async {
@@ -181,10 +181,22 @@ final class TaskRepositoryImpl implements TaskRepository {
       return false;
     }
 
-    if (newParentId != null) {
+    final bool parentChanged = !identical(
+      newParentId,
+      TaskRepository.noParentChange,
+    );
+    if (parentChanged && newParentId != null && newParentId is! String) {
+      return false;
+    }
+
+    final String? nextParentId = parentChanged
+        ? newParentId as String?
+        : task.parentId;
+
+    if (parentChanged && nextParentId != null) {
       final TaskRow? newParent =
           await (_tasksDao.select(_tasksDao.tasks)
-                ..where((taskTable) => taskTable.id.equals(newParentId)))
+                ..where((taskTable) => taskTable.id.equals(nextParentId)))
               .getSingleOrNull();
       if (newParent == null) {
         return false;
@@ -199,14 +211,14 @@ final class TaskRepositoryImpl implements TaskRepository {
       }
       if (TaskRules.wouldCreateCycle(
         taskId: id,
-        newParentId: newParentId,
+        newParentId: nextParentId,
         parentById: parentById,
       )) {
         return false;
       }
     }
 
-    final bool willBeSubtask = newParentId != null || task.parentId != null;
+    final bool willBeSubtask = nextParentId != null;
     if (willBeSubtask && dueDay != null) {
       return false;
     }
@@ -216,8 +228,8 @@ final class TaskRepositoryImpl implements TaskRepository {
           _tasksDao.tasks,
         )..where((taskTable) => taskTable.id.equals(id))).write(
           TasksCompanion(
-            parentId: newParentId != null
-                ? Value(newParentId)
+            parentId: parentChanged
+                ? Value(nextParentId)
                 : const Value.absent(),
             dueDay: willBeSubtask
                 ? const Value(null)
