@@ -58,7 +58,7 @@ abstract final class AppColors {
   static const Color lightSurfaceBright = Color(0xFFFFFFFF);
 
   // Dark color scheme.
-  static const Color darkPrimary = Color(0xFFFFB2B7);
+  static const Color darkPrimary = Color(0xFF95002A);
   static const Color darkOnPrimary = Color(0xFF67001B);
   static const Color darkPrimaryContainer = Color(0xFFBE123C);
   static const Color darkOnPrimaryContainer = Color(0xFFFFFFFF);
