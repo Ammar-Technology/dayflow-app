@@ -5,9 +5,9 @@ import 'package:dayflow/features/tasks/presentation/task_detail_page.dart';
 import 'package:dayflow/features/tasks/presentation/today_page.dart';
 import 'package:go_router/go_router.dart';
 
-GoRouter createRouter() {
+GoRouter createRouter(String initialLocation) {
   return GoRouter(
-    initialLocation: '/today',
+    initialLocation: initialLocation,
     routes: [
       GoRoute(
         path: '/onboarding',
